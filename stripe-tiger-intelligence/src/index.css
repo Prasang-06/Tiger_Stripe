@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --bg-dark: #0B0D0A;
+  --paper: #E7E3D4;
+  --forest-dark: #161B14;
+  --forest-mid: #232C20;
+  --forest-border: #30382C;
+  --amber: #C7A85A;
+  --red-alert: #B74B3C;
+  --data-green: #7C9A72;
+  --cyan-radar: #5E9B8D;
+}
+
+body {
+  background-color: #0B0D0A;
+  color: #E7E3D4;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, .font-tech {
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', 'Share Tech Mono', monospace;
+}
+
+/* Operational Background Textures & Scanlines */
+.bg-tactical-grid {
+  background-image: 
+    linear-gradient(to right, rgba(48, 56, 44, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 56, 44, 0.2) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-forest-texture {
+  background: 
+    radial-gradient(circle at 50% 40%, rgba(35, 44, 32, 0.45) 0%, rgba(11, 13, 10, 0.96) 80%),
+    linear-gradient(to right, rgba(48, 56, 44, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 56, 44, 0.15) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+.scanlines {
+  position: relative;
+}
+
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+  z-index: 20;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Custom Tactical Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0D0A;
+  border-left: 1px solid #30382C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30382C;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C7A85A;
+}
+
+/* Radar Sweep Animation */
+@keyframes radar-sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-radar {
+  animation: radar-sweep 8s linear infinite;
+}
+
+/* Tactical Corner Brackets */
+.bracket-corners {
+  position: relative;
+}
+.bracket-corners::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 8px; height: 8px;
+  border-top: 2px solid #C7A85A;
+  border-left: 2px solid #C7A85A;
+  pointer-events: none;
+}
+.bracket-corners::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 8px; height: 8px;
+  border-bottom: 2px solid #C7A85A;
+  border-right: 2px solid #C7A85A;
+  pointer-events: none;
+}
+
+/* Reticle green corners */
+.bracket-corners-green::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 8px; height: 8px;
+  border-top: 2px solid #7C9A72;
+  border-left: 2px solid #7C9A72;
+  pointer-events: none;
+}
+.bracket-corners-green::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 8px; height: 8px;
+  border-bottom: 2px solid #7C9A72;
+  border-right: 2px solid #7C9A72;
+  pointer-events: none;
+}

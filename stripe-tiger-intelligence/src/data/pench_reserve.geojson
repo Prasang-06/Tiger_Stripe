@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"name": "Pench Reserve"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [77.90, 21.10],
+            [78.00, 21.10],
+            [78.00, 21.20],
+            [77.90, 21.20],
+            [77.90, 21.10]
+          ]
+        ]
+      }
+    }
+  ]
+}

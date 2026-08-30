@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "stripe-tiger-intelligence/package.json",
+      "use": "@vercel/static-build",
+      "config": { "distDir": "stripe-tiger-intelligence/dist" }
+    }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/stripe-tiger-intelligence/index.html" }
+  ],
+  "outputDirectory": "stripe-tiger-intelligence/dist"
+}
+
+
